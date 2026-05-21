@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Forkom BN</title>
+    <!-- Loading Tailwind CSS & FontAwesome -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body, html {
+            margin: 0 !important;
+            padding: 0 !important;
+            width: 100%;
+            height: 100%;
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+            overflow-x: hidden;
+        }
+        
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Loader kustom */
+        .loader {
+            border: 4px solid #f3f3f3; border-top: 4px solid #3b82f6; border-radius: 50%;
+            width: 30px; height: 30px; animation: spin 1s linear infinite; margin: 20px auto;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="text-gray-800 antialiased">
+
+    <!-- Thumbnail Tersembunyi untuk Blogger -->
+    <div style="display:none;">
+        <img src="https://placehold.co/1200x630/2563eb/ffffff?text=Website+Organisasi" alt="Thumbnail Organisasi">
+    </div>
+
+    <!-- NAVBAR PUBLIK -->
+    <nav id="navbar-public" class="bg-blue-700 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center cursor-pointer" onclick="navigateTo('home')">
+                    <i class="fas fa-users text-2xl mr-2"></i>
+                    <span class="font-bold text-xl tracking-wider">FORKOM<span class="text-blue-300">BN</span></span>
+                </div>
+                <div class="hidden md:flex items-center space-x-6">
+                    <a href="#home" class="hover:text-blue-200 transition">Beranda</a>
+                    <a href="#profil" class="hover:text-blue-200 transition">Profil</a>
+                    <a href="#berita" class="hover:text-blue-200 transition">Berita</a>
+                    <a href="#galeri" class="hover:text-blue-200 transition">Galeri</a>
+                    <a href="#pendaftaran" class="bg-yellow-500 hover:bg-yellow-400 text-blue-900 px-4 py-2 rounded-full font-bold transition">Gabung Kami</a>
+                    <a href="#login" class="hover:text-blue-200 transition" title="Login Admin"><i class="fas fa-sign-in-alt"></i></a>
+                </div>
+                <div class="flex items-center md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-white hover:text-blue-200 focus:outline-none">
+                        <i class="fas fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-blue-800 pb-4 px-4 space-y-2">
+            <a href="#home" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded">Beranda</a>
+            <a href="#profil" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded">Profil</a>
+            <a href="#berita" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded">Berita</a>
+            <a href="#galeri" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded">Galeri</a>
+            <a href="#pendaftaran" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded font-bold text-yellow-400">Gabung Kami</a>
+            <a href="#login" onclick="toggleMobileMenu()" class="block text-white hover:bg-blue-700 p-2 rounded">Login Admin</a>
+        </div>
+    </nav>
+
+    <!-- Notifikasi Global Toast -->
+    <div id="notification" class="fixed top-20 right-5 z-50 hidden p-4 mb-4 text-sm rounded-lg shadow-xl" role="alert">
+        <span id="notification-text" class="font-medium"></span>
+    </div>
+
+    <!-- MAIN CONTAINER -->
+    <main id="main-content" class="min-h-screen"></main>
+
+    <!-- FOOTER PUBLIK -->
+    <footer id="footer-public" class="bg-gray-900 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <h3 class="font-bold text-2xl mb-4">FORUM KOMUNIKASI BELA NEGARA</h3>
+            <p class="text-gray-400 mb-4">Bersama Membangun Masa Depan yang Lebih Baik.</p>
+            <div class="flex justify-center space-x-4">
+                <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-facebook"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-white text-xl"><i class="fab fa-twitter"></i></a>
+            </div>
+            <p class="mt-8 text-sm text-gray-500">&copy; 2026 Forkom BN. By.Entis.</p>
+        </div>
+    </footer>
+
+    <!-- TEMPLATE PAGES (Akan diinjeksikan secara dinamis oleh Router JS) -->
+    
+    <!-- 1. HOME PAGE -->
+    <template id="tpl-home">
+        <!-- Hero Section -->
+        <div class="bg-blue-600 text-white py-20 px-4 text-center">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 fade-in">Selamat Datang di Forkom BN</h1>
+            <p class="text-xl md:text-2xl text-blue-100 mb-8 max-w-3xl mx-auto fade-in">Wadah kolaborasi, inovasi, dan aksi nyata untuk perubahan positif di masyarakat.</p>
+            <button onclick="navigateTo('pendaftaran')" class="bg-yellow-500 hover:bg-yellow-400 text-blue-900 font-bold py-3 px-8 rounded-full shadow-lg transform transition hover:scale-105">Daftar Sekarang</button>
+        </div>
+        
+        <!-- Sekilas Profil & Visi Misi -->
+        <div class="max-w-7xl mx-auto px-4 py-16 grid grid-cols-1 md:grid-cols-2 gap-12">
+            <div class="fade-in">
+                <h2 class="text-3xl font-bold text-blue-800 mb-4 border-b-2 border-yellow-500 pb-2 inline-block">Siapa Kami?</h2>
+                <p class="text-gray-600 leading-relaxed text-lg mb-4">Forkom BN adalah organisasi kepemudaan progresif yang berfokus pada pemberdayaan masyarakat, edukasi digital, dan pelestarian lingkungan.</p>
+                <button onclick="navigateTo('profil')" class="text-blue-600 font-bold hover:underline">Baca Selengkapnya <i class="fas fa-arrow-right"></i></button>
+            </div>
+            <div class="fade-in bg-white p-8 rounded-2xl shadow-lg border-t-4 border-blue-500">
+                <h3 class="text-xl font-bold text-gray-800 mb-2"><i class="fas fa-eye text-blue-500 mr-2"></i> Visi</h3>
+                <p class="text-gray-600 mb-6">Menjadi katalisator utama dalam pengembangan potensi generasi muda yang berdaya saing global.</p>
+                <h3 class="text-xl font-bold text-gray-800 mb-2"><i class="fas fa-bullseye text-red-500 mr-2"></i> Misi</h3>
+                <ul class="list-disc list-inside text-gray-600 space-y-1">
+                    <li>Menyelenggarakan program edukasi berkelanjutan.</li>
+                    <li>Membangun jaringan kolaborasi antar lembaga.</li>
+                    <li>Menciptakan ruang kreasi dan inovasi.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Struktur Kepengurusan (di Beranda) -->
+        <div class="bg-gray-100 py-16">
+            <div class="max-w-7xl mx-auto px-4">
+                <h2 class="text-3xl font-bold text-center text-blue-800 mb-12">Struktur Kepengurusan</h2>
+                <div id="home-pengurus-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="col-span-full text-center"><div class="loader"></div></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Berita Terbaru -->
+        <div class="max-w-7xl mx-auto px-4 py-16">
+            <div class="flex justify-between items-center mb-10">
+                <h2 class="text-3xl font-bold text-blue-800">Berita Terbaru</h2>
+                <button onclick="navigateTo('berita')" class="text-blue-600 hover:text-blue-800 font-semibold">Lihat Semua</button>
+            </div>
+            <div id="home-berita-container" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="col-span-full text-center"><div class="loader"></div></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 2. PROFIL PAGE -->
+    <template id="tpl-profil">
+        <div class="bg-blue-800 py-12 text-center text-white">
+            <h1 class="text-4xl font-bold">Profil Organisasi</h1>
+        </div>
+        <div class="max-w-4xl mx-auto px-4 py-12 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-md mb-8">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">Sejarah Kami</h2>
+                <p class="text-gray-700 leading-relaxed mb-4">Didirikan pada tahun 2020 oleh sekelompok pemuda visioner, ForkomBN bermula dari diskusi kecil di kampus mengenai pentingnya peran nyata pemuda dalam pembangunan daerah. Berawal dari 5 orang pendiri, kini kami telah berkembang menjadi organisasi dengan ratusan relawan aktif yang tersebar di berbagai kota.</p>
+                <p class="text-gray-700 leading-relaxed">Perjalanan kami dipenuhi dengan berbagai program sosial, mulai dari mengajar di daerah pelosok, kampanye lingkungan, hingga pelatihan keterampilan digital untuk UMKM.</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md border-l-4 border-yellow-500">
+                <h2 class="text-2xl font-bold text-blue-800 mb-4">Nilai Inti (Core Values)</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 text-center mt-6">
+                    <div>
+                        <div class="bg-blue-100 text-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-handshake"></i></div>
+                        <h4 class="font-bold">Kolaborasi</h4>
+                    </div>
+                    <div>
+                        <div class="bg-green-100 text-green-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-leaf"></i></div>
+                        <h4 class="font-bold">Keberlanjutan</h4>
+                    </div>
+                    <div>
+                        <div class="bg-purple-100 text-purple-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-3 text-2xl"><i class="fas fa-lightbulb"></i></div>
+                        <h4 class="font-bold">Inovasi</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 3. BERITA PAGE -->
+    <template id="tpl-berita">
+        <div class="bg-blue-800 py-12 text-center text-white">
+            <h1 class="text-4xl font-bold">Berita & Artikel</h1>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 py-12 fade-in">
+            <div id="berita-page-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="col-span-full text-center"><div class="loader"></div></div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 4. GALERI PAGE (Menggunakan Tampilan Slideshow Interaktif) -->
+    <template id="tpl-galeri">
+        <div class="bg-blue-800 py-12 text-center text-white">
+            <h1 class="text-4xl font-bold">Galeri Kegiatan</h1>
+        </div>
+        <div class="max-w-5xl mx-auto px-4 py-12 fade-in">
+            <!-- Slideshow Container -->
+            <div id="galeri-slideshow-container" class="relative w-full h-[60vh] min-h-[400px] rounded-2xl overflow-hidden shadow-2xl group bg-gray-900">
+                <div id="galeri-slides" class="flex transition-transform duration-700 ease-in-out h-full w-full">
+                    <!-- Data diinjeksi via JS -->
+                    <div class="w-full h-full flex justify-center items-center"><div class="loader border-white border-t-blue-500"></div></div>
+                </div>
+                
+                <!-- Tombol Navigasi Slideshow -->
+                <button onclick="moveSlide(-1)" class="absolute top-1/2 left-4 transform -translate-y-1/2 bg-black bg-opacity-40 text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-blue-600 transition opacity-100 md:opacity-0 md:group-hover:opacity-100 focus:outline-none z-10 shadow-lg backdrop-blur-sm">
+                    <i class="fas fa-chevron-left text-xl"></i>
+                </button>
+                <button onclick="moveSlide(1)" class="absolute top-1/2 right-4 transform -translate-y-1/2 bg-black bg-opacity-40 text-white w-12 h-12 flex items-center justify-center rounded-full hover:bg-blue-600 transition opacity-100 md:opacity-0 md:group-hover:opacity-100 focus:outline-none z-10 shadow-lg backdrop-blur-sm">
+                    <i class="fas fa-chevron-right text-xl"></i>
+                </button>
+
+                <!-- Dots Indicators -->
+                <div id="galeri-dots" class="absolute bottom-6 left-0 right-0 flex justify-center space-x-3 z-10">
+                    <!-- Dots diinjeksi via JS -->
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <!-- 5. PENDAFTARAN PAGE -->
+    <template id="tpl-pendaftaran">
+        <div class="bg-blue-800 py-12 text-center text-white">
+            <h1 class="text-4xl font-bold">Formulir Pendaftaran Anggota</h1>
+        </div>
+        <div class="max-w-2xl mx-auto px-4 py-12 fade-in">
+            <div class="bg-white p-8 rounded-2xl shadow-xl">
+                <p class="text-gray-600 mb-6 text-center">Isi data diri Anda di bawah ini untuk bergabung menjadi bagian dari kami. Admin kami akan menghubungi Anda melalui WhatsApp.</p>
+                <form id="form-daftar" onsubmit="handleDaftar(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-bold mb-2">Nama Lengkap</label>
+                        <input type="text" id="df-nama" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Masukkan nama lengkap">
+                    </div>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-bold mb-2">Nomor WhatsApp Aktif</label>
+                        <input type="text" id="df-wa" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Contoh: 08123456789">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-bold mb-2">Alasan Bergabung</label>
+                        <textarea id="df-alasan" required rows="4" class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500" placeholder="Ceritakan singkat motivasi Anda bergabung..."></textarea>
+                    </div>
+                    <button type="submit" id="btn-daftar" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition">Kirim Pendaftaran</button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- 6. LOGIN PAGE -->
+    <template id="tpl-login">
+        <div class="min-h-[70vh] flex items-center justify-center fade-in px-4">
+            <div class="bg-white p-8 rounded-2xl shadow-2xl w-full max-w-md border-t-8 border-blue-600">
+                <div class="text-center mb-8">
+                    <i class="fas fa-user-shield text-5xl text-blue-600 mb-4"></i>
+                    <h2 class="text-2xl font-bold text-gray-800">Login Admin</h2>
+                    <p class="text-gray-500 text-sm mt-2">Mode Preview: admin / *****</p>
+                </div>
+                <form id="form-login" onsubmit="handleLogin(event)">
+                    <div class="mb-4">
+                        <label class="block text-gray-700 font-bold mb-2">Username</label>
+                        <input type="text" id="lg-user" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500 bg-gray-50">
+                    </div>
+                    <div class="mb-6">
+                        <label class="block text-gray-700 font-bold mb-2">Password</label>
+                        <input type="password" id="lg-pass" required class="w-full px-4 py-2 border rounded-lg focus:outline-none focus:border-blue-500 bg-gray-50">
+                    </div>
+                    <button type="submit" id="btn-login" class="w-full bg-blue-600 text-white font-bold py-3 px-4 rounded-lg hover:bg-blue-700 transition shadow-lg">Login Masuk</button>
+                    <button type="button" onclick="navigateTo('home')" class="w-full mt-4 text-gray-500 hover:text-gray-800 text-sm underline">Kembali ke Beranda</button>
+                </form>
+            </div>
+        </div>
+    </template>
+
+    <!-- 7. ADMIN DASHBOARD LAYOUT -->
+    <template id="tpl-admin">
+        <div class="flex h-screen bg-gray-100 font-sans">
+            <!-- Sidebar Admin (Desktop) -->
+            <div class="w-64 bg-gray-900 text-white flex flex-col transition-all duration-300 z-20 hidden md:flex h-full fixed" id="admin-sidebar">
+                <div class="p-6 border-b border-gray-800 flex items-center justify-center">
+                    <span class="text-2xl font-bold text-yellow-500"><i class="fas fa-shield-alt mr-2"></i> ADMIN</span>
+                </div>
+                <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+                    <a href="#admin/dashboard" id="nav-dashboard" class="admin-nav block px-4 py-3 rounded-lg hover:bg-gray-800 transition"><i class="fas fa-chart-line w-6"></i> Dashboard</a>
+                    <a href="#admin/berita" id="nav-berita" class="admin-nav block px-4 py-3 rounded-lg hover:bg-gray-800 transition"><i class="fas fa-newspaper w-6"></i> Kelola Berita</a>
+                    <a href="#admin/galeri" id="nav-galeri" class="admin-nav block px-4 py-3 rounded-lg hover:bg-gray-800 transition"><i class="fas fa-images w-6"></i> Kelola Galeri</a>
+                    <a href="#admin/pengurus" id="nav-pengurus" class="admin-nav block px-4 py-3 rounded-lg hover:bg-gray-800 transition"><i class="fas fa-sitemap w-6"></i> Kepengurusan</a>
+                    <a href="#admin/pendaftar" id="nav-pendaftar" class="admin-nav block px-4 py-3 rounded-lg hover:bg-gray-800 transition"><i class="fas fa-users w-6"></i> Data Pendaftar</a>
+                </nav>
+                <div class="p-4 border-t border-gray-800">
+                    <div class="flex items-center mb-4 px-2 text-sm text-gray-400">
+                        <i class="fas fa-user-circle text-2xl mr-2 text-white"></i>
+                        <span id="admin-user-display" class="truncate">Admin</span>
+                    </div>
+                    <button onclick="handleLogout()" class="w-full bg-red-600 hover:bg-red-700 text-white py-2 rounded-lg transition"><i class="fas fa-sign-out-alt mr-2"></i> Logout</button>
+                    <button onclick="navigateTo('home')" class="w-full mt-2 border border-gray-600 hover:bg-gray-800 text-white py-2 rounded-lg transition text-sm">Lihat Website</button>
+                </div>
+            </div>
+
+            <!-- Content Area Admin -->
+            <div class="flex-1 flex flex-col md:ml-64 h-full overflow-hidden">
+                <!-- Header Mobile Admin -->
+                <header class="bg-white shadow-sm flex items-center justify-between p-4 md:hidden">
+                    <div class="font-bold text-xl">Admin Panel</div>
+                    <button onclick="toggleAdminMenu()" class="text-gray-600 focus:outline-none"><i class="fas fa-bars text-2xl"></i></button>
+                </header>
+                
+                <!-- Menu Mobile Admin Dropdown -->
+                <div id="mobile-admin-menu" class="hidden bg-gray-900 text-white absolute w-full z-10 shadow-xl border-b border-gray-700 top-[60px]">
+                     <a href="#admin/dashboard" onclick="toggleAdminMenu()" class="block px-6 py-3 border-b border-gray-800">Dashboard</a>
+                     <a href="#admin/berita" onclick="toggleAdminMenu()" class="block px-6 py-3 border-b border-gray-800">Kelola Berita</a>
+                     <a href="#admin/galeri" onclick="toggleAdminMenu()" class="block px-6 py-3 border-b border-gray-800">Kelola Galeri</a>
+                     <a href="#admin/pengurus" onclick="toggleAdminMenu()" class="block px-6 py-3 border-b border-gray-800">Kepengurusan</a>
+                     <a href="#admin/pendaftar" onclick="toggleAdminMenu()" class="block px-6 py-3 border-b border-gray-800">Data Pendaftar</a>
+                     <a href="#" onclick="handleLogout()" class="block px-6 py-3 text-red-400">Logout</a>
+                </div>
+
+                <!-- Main Admin Screen -->
+                <main class="flex-1 overflow-x-hidden overflow-y-auto bg-gray-100 p-4 md:p-8" id="admin-content-area">
+                    <!-- Konten dinamis admin ter-render disini -->
+                </main>
+            </div>
+        </div>
+    </template>
+
+    <!-- Modal Form Tambah/Edit Data Global -->
+    <div id="admin-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[60] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto fade-in">
+            <div class="flex justify-between items-center p-6 border-b">
+                <h3 id="modal-title" class="text-xl font-bold text-gray-800">Form</h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-red-500 text-2xl">&times;</button>
+            </div>
+            <div class="p-6">
+                <form id="admin-form" onsubmit="handleAdminFormSubmit(event)">
+                    <input type="hidden" id="form-action" value="">
+                    <input type="hidden" id="form-id" value="">
+                    <input type="hidden" id="form-type" value="">
+                    
+                    <div id="form-fields"></div> <!-- Input form dinamis -->
+                    
+                    <div class="mt-6 flex justify-end space-x-3">
+                        <button type="button" onclick="closeModal()" class="px-5 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition">Batal</button>
+                        <button type="submit" id="btn-save" class="px-5 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition shadow">Simpan Data</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Modal Konfirmasi Hapus (Aman dari Sandbox & Pop-up Blocker) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black bg-opacity-50 z-[70] hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-sm fade-in">
+            <div class="p-6 text-center">
+                <div class="w-16 h-16 rounded-full bg-red-100 flex items-center justify-center mx-auto mb-4">
+                    <i class="fas fa-trash-alt text-3xl text-red-500"></i>
+                </div>
+                <h3 class="text-xl font-bold text-gray-800 mb-2">Konfirmasi Hapus</h3>
+                <p class="text-gray-600 mb-6" id="confirm-message">Yakin ingin menghapus data ini?</p>
+                <div class="flex justify-center space-x-3">
+                    <button onclick="closeConfirmModal()" class="px-5 py-2 bg-gray-200 text-gray-800 rounded-lg hover:bg-gray-300 transition font-semibold">Batal</button>
+                    <button onclick="executeDelete()" id="btn-confirm-delete" class="px-5 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition shadow font-semibold">Ya, Hapus!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- LOGIKA JAVASCRIPT UTAMA -->
+    <script>
+        // ==========================================
+        // KONFIGURASI APLIKASI
+        // ==========================================
+        const IS_PREVIEW = true; // Ganti ke false jika dihubungkan dengan Google Sheets asli
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbxi5xnL5Q33-txtncuw9G9TP4-BJdIAVoBP25CNUXOnonWefGtXvyjwI5GlkmrbQMc/exec"; 
+        
+        // ==========================================
+        // DATA DUMMY PREVIEW
+        // ==========================================
+        let mockData = {
+            berita: [
+                { id: "B001", judul: "Penanaman 1000 Pohon Mangrove", tanggal: "2026-05-10", konten: "Kegiatan ini dilakukan di pesisir utara sebagai bentuk kepedulian lingkungan.", gambar: "https://placehold.co/600x400/10b981/ffffff?text=Mangrove" },
+                { id: "B002", judul: "Pelatihan Digital Marketing UMKM", tanggal: "2026-05-15", konten: "Memberikan pelatihan gratis untuk 50 pelaku UMKM lokal agar melek digital.", gambar: "https://placehold.co/600x400/3b82f6/ffffff?text=Pelatihan" },
+                { id: "B003", judul: "Bakti Sosial Ramadhan", tanggal: "2026-04-01", konten: "Pembagian sembako kepada masyarakat yang membutuhkan.", gambar: "https://placehold.co/600x400/f59e0b/ffffff?text=Baksos" }
+            ],
+            galeri: [
+                { id: "G001", nama: "Kegiatan Penghijauan", gambar: "https://placehold.co/800x600/10b981/ffffff?text=Foto+Mangrove" },
+                { id: "G002", nama: "Seminar Kepemimpinan Pemuda", gambar: "https://placehold.co/800x600/3b82f6/ffffff?text=Foto+Seminar" },
+                { id: "G003", nama: "Rapat Kerja Tahunan", gambar: "https://placehold.co/800x600/8b5cf6/ffffff?text=Foto+Rapat" },
+                { id: "G004", nama: "Bakti Sosial Komunitas", gambar: "https://placehold.co/800x600/ef4444/ffffff?text=Foto+Baksos" }
+            ],
+            pengurus: [
+                { id: "P001", nama: "Budi Santoso", jabatan: "Ketua Umum", foto: "https://placehold.co/300x300/1e3a8a/ffffff?text=Ketua" },
+                { id: "P002", nama: "Siti Aminah", jabatan: "Sekretaris Jenderal", foto: "https://placehold.co/300x300/1e40af/ffffff?text=Sekretaris" },
+                { id: "P003", nama: "Andi Wijaya", jabatan: "Bendahara", foto: "https://placehold.co/300x300/1d4ed8/ffffff?text=Bendahara" },
+                { id: "P004", nama: "Rina Kumala", jabatan: "Kadiv Humas", foto: "https://placehold.co/300x300/2563eb/ffffff?text=Humas" }
+            ],
+            pendaftar: [
+                { id: "DF001", timestamp: "2026-05-20 10:00", nama: "Joko Anwar", wa: "0812333444", alasan: "Ingin berkontribusi nyata bagi masyarakat lewat program lingkungan." }
+            ]
+        };
+
+        // ==========================================
+        // AMANKAN AKSES MEMORI LOKAL
+        // ==========================================
+        function safeGetItem(key) {
+            try { return localStorage.getItem(key); } catch(e) { return null; }
+        }
+        function safeSetItem(key, val) {
+            try { localStorage.setItem(key, val); } catch(e) {}
+        }
+        function safeRemoveItem(key) {
+            try { localStorage.removeItem(key); } catch(e) {}
+        }
+
+        // State Global Aplikasi
+        let currentUser = null;
+        let currentAdminPage = 'dashboard';
+        
+        // State Slideshow
+        let currentSlideIndex = 0;
+        let slideInterval = null;
+        let totalSlides = 0;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const savedUser = safeGetItem('orgUser');
+            if(savedUser && savedUser !== 'undefined') {
+                try { currentUser = JSON.parse(savedUser); } catch(e) { currentUser = null; }
+            }
+
+            // Daftarkan listener navigasi URL hash (#)
+            window.addEventListener("hashchange", handleRouting);
+            handleRouting(); // Jalankan router utama pada pemuatan pertama
+        });
+
+        // HASH-BASED SPA ROUTER (Mencegah Halaman Kembali ke Beranda Saat Refresh)
+        function handleRouting() {
+            const hash = window.location.hash || '#home';
+            
+            // Hentikan interval slideshow jika berpindah halaman guna hemat memori
+            if(slideInterval) {
+                clearInterval(slideInterval);
+                slideInterval = null;
+            }
+
+            const main = document.getElementById('main-content');
+            const nav = document.getElementById('navbar-public');
+            const footer = document.getElementById('footer-public');
+
+            // Navigasi Admin Panel
+            if (hash.startsWith('#admin')) {
+                if (!currentUser) {
+                    window.location.hash = '#login';
+                    return;
+                }
+                nav.style.display = 'none';
+                footer.style.display = 'none';
+
+                // Terapkan Layout Dashboard Admin jika belum aktif
+                const isAlreadyAdmin = document.getElementById('admin-sidebar') !== null;
+                if (!isAlreadyAdmin) {
+                    main.innerHTML = document.getElementById('tpl-admin').innerHTML;
+                    document.getElementById('admin-user-display').innerText = currentUser.username;
+                }
+                
+                const parts = hash.split('/');
+                const subPage = parts[1] || 'dashboard';
+                executeAdminNavigate(subPage);
+                return;
+            }
+
+            // Navigasi Publik Biasa
+            nav.style.display = 'block';
+            footer.style.display = 'block';
+            
+            const page = hash.replace('#', '');
+            executePublicNavigate(page);
+        }
+
+        // Tampilkan Halaman Publik
+        function executePublicNavigate(page) {
+            const main = document.getElementById('main-content');
+            const tpl = document.getElementById(`tpl-${page}`);
+            
+            if (tpl) {
+                main.innerHTML = tpl.innerHTML;
+                window.scrollTo(0,0);
+                
+                // Ambil Data Terkini
+                if (page === 'home') { loadHomeData(); }
+                if (page === 'berita') { loadBeritaData(); }
+                if (page === 'galeri') { loadGaleriData(); }
+            } else {
+                main.innerHTML = '<div class="text-center py-20 text-2xl font-bold">Halaman Tidak Ditemukan</div>';
+            }
+        }
+
+        // Tampilkan Sub-Menu Admin
+        function executeAdminNavigate(page) {
+            currentAdminPage = page;
+
+            // Highlight menu sidebar aktif
+            document.querySelectorAll('.admin-nav').forEach(el => {
+                el.classList.remove('bg-gray-800', 'border-l-4', 'border-yellow-500');
+            });
+            const activeNav = document.getElementById(`nav-${page}`);
+            if(activeNav) activeNav.classList.add('bg-gray-800', 'border-l-4', 'border-yellow-500');
+
+            const contentArea = document.getElementById('admin-content-area');
+            contentArea.innerHTML = '<div class="flex justify-center mt-20"><div class="loader border-blue-500"></div></div>';
+            
+            renderAdminContent(page, contentArea);
+        }
+
+        // Pemicu navigasi manual
+        function navigateTo(page) {
+            if (page === 'admin_dashboard') {
+                window.location.hash = '#admin/dashboard';
+            } else {
+                window.location.hash = '#' + page;
+            }
+        }
+
+        function adminNavigate(page) {
+            window.location.hash = '#admin/' + page;
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        function toggleAdminMenu() {
+            const menu = document.getElementById('mobile-admin-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Notifikasi Toast
+        function showNotif(msg, type = 'success') {
+            const el = document.getElementById('notification');
+            const textEl = document.getElementById('notification-text');
+            el.className = `fixed top-20 right-5 z-[9999] p-4 mb-4 text-sm rounded-lg shadow-xl fade-in flex items-center ${type === 'success' ? 'bg-green-100 text-green-800 border border-green-300' : 'bg-red-100 text-red-800 border border-red-300'}`;
+            textEl.innerHTML = type === 'success' ? `<i class="fas fa-check-circle mr-2"></i> ${msg}` : `<i class="fas fa-exclamation-circle mr-2"></i> ${msg}`;
+            el.classList.remove('hidden');
+            setTimeout(() => { el.classList.add('hidden'); }, 3000);
+        }
+
+        // ==========================================
+        // MESIN DATA PUSAT (API & LOCAL MOCK)
+        // ==========================================
+        async function fetchData(action, payload = {}) {
+            if (IS_PREVIEW) {
+                return new Promise((resolve) => {
+                    setTimeout(() => {
+                        let res = { status: 'success', data: null, message: '' };
+                        try {
+                            if(action === 'getPublicData') {
+                                res.data = { berita: mockData.berita, galeri: mockData.galeri, pengurus: mockData.pengurus };
+                            } else if (action === 'login') {
+                                if(payload.username === 'admin' && payload.password === 'edudigital') {
+                                    res.data = { username: 'admin', role: 'admin' };
+                                } else {
+                                    res.status = 'error'; res.message = 'Username/Password salah!';
+                                }
+                            } else if (action === 'addPendaftar') {
+                                payload.data.id = "DF" + new Date().getTime();
+                                payload.data.timestamp = new Date().toLocaleString();
+                                mockData.pendaftar.push(payload.data);
+                                res.message = 'Pendaftaran berhasil disimpan!';
+                            } else if (action === 'getAdminData') {
+                                res.data = mockData;
+                            } else if (action.startsWith('save')) {
+                                let type = action.replace('save', '').toLowerCase();
+                                let item = payload.data;
+                                if(item.id) {
+                                    let idx = mockData[type].findIndex(x => x.id == item.id);
+                                    if(idx > -1) mockData[type][idx] = item;
+                                } else {
+                                    item.id = type.charAt(0).toUpperCase() + new Date().getTime();
+                                    mockData[type].push(item);
+                                }
+                            } else if (action.startsWith('delete')) {
+                                let type = action.replace('delete', '').toLowerCase();
+                                mockData[type] = mockData[type].filter(x => x.id != payload.id);
+                            }
+                        } catch(e) {
+                            res = { status: 'error', message: e.message };
+                        }
+                        resolve(res);
+                    }, 400);
+                });
+            } else {
+                try {
+                    const response = await fetch(GAS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: action, payload: payload })
+                    });
+                    return await response.json();
+                } catch (error) {
+                    console.error("Fetch Error:", error);
+                    return { status: 'error', message: 'Gagal terhubung ke server.' };
+                }
+            }
+        }
+
+        // ==========================================
+        // MEMUAT DATA DINAMIS KE DESAIN PUBLIK
+        // ==========================================
+        async function loadHomeData() {
+            const res = await fetchData('getPublicData');
+            if (res.status === 'success') {
+                // Render Struktur Pengurus di Halaman Depan
+                const cPengurus = document.getElementById('home-pengurus-container');
+                if (cPengurus) {
+                    cPengurus.innerHTML = res.data.pengurus.map(p => `
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden transform transition hover:-translate-y-2">
+                            <img src="${p.foto}" alt="${p.nama}" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/300x300/e2e8f0/64748b?text=No+Photo'">
+                            <div class="p-4 text-center">
+                                <h3 class="font-bold text-lg text-gray-800">${p.nama}</h3>
+                                <p class="text-blue-600 font-semibold text-sm">${p.jabatan}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+                
+                // Render Berita Terbaru (max 3)
+                const cBerita = document.getElementById('home-berita-container');
+                if (cBerita) {
+                    let top3 = res.data.berita.slice(0, 3);
+                    cBerita.innerHTML = top3.map(b => `
+                        <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full">
+                            <img src="${b.gambar}" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Gambar'">
+                            <div class="p-6 flex-1 flex flex-col">
+                                <span class="text-xs text-gray-500 mb-2"><i class="far fa-calendar-alt"></i> ${b.tanggal}</span>
+                                <h3 class="font-bold text-xl text-gray-800 mb-3">${b.judul}</h3>
+                                <p class="text-gray-600 text-sm flex-1">${b.konten.substring(0, 80)}...</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            }
+        }
+
+        async function loadBeritaData() {
+            const res = await fetchData('getPublicData');
+            const cBerita = document.getElementById('berita-page-container');
+            if (res.status === 'success' && cBerita) {
+                if(res.data.berita.length === 0) {
+                     cBerita.innerHTML = '<p class="col-span-full text-center text-gray-500">Belum ada berita.</p>'; return;
+                }
+                cBerita.innerHTML = res.data.berita.map(b => `
+                    <div class="bg-white rounded-2xl shadow-lg overflow-hidden flex flex-col h-full">
+                        <img src="${b.gambar}" class="w-full h-48 object-cover" onerror="this.src='https://placehold.co/600x400/e2e8f0/64748b?text=Gambar'">
+                        <div class="p-6 flex-1 flex flex-col">
+                            <span class="text-xs text-gray-500 mb-2"><i class="far fa-calendar-alt"></i> ${b.tanggal}</span>
+                            <h3 class="font-bold text-xl text-gray-800 mb-3">${b.judul}</h3>
+                            <p class="text-gray-600 text-sm flex-1">${b.konten}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        }
+
+        // ==========================================
+        // LOGIKA SLIDESHOW GALERI DINAMIS
+        // ==========================================
+        async function loadGaleriData() {
+            const res = await fetchData('getPublicData');
+            const cSlides = document.getElementById('galeri-slides');
+            const cDots = document.getElementById('galeri-dots');
+            
+            if (res.status === 'success' && cSlides) {
+                if(res.data.galeri.length === 0) {
+                     cSlides.innerHTML = '<div class="w-full flex items-center justify-center text-gray-400 py-12">Belum ada foto kegiatan.</div>'; 
+                     return;
+                }
+
+                totalSlides = res.data.galeri.length;
+                currentSlideIndex = 0;
+
+                // Render Slides
+                cSlides.innerHTML = res.data.galeri.map(g => `
+                    <div class="w-full h-full flex-shrink-0 relative">
+                        <img src="${g.gambar}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/800x600/e2e8f0/64748b?text=Foto'">
+                        <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent p-10 pt-24 text-center">
+                            <h3 class="text-white font-bold text-2xl md:text-3xl drop-shadow-lg tracking-wide">${g.nama}</h3>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render Indicators (Dots)
+                cDots.innerHTML = res.data.galeri.map((_, index) => `
+                    <button onclick="goToSlide(${index})" class="w-3 h-3 rounded-full bg-white bg-opacity-50 hover:bg-opacity-100 transition-all duration-300 focus:outline-none slider-dot shadow"></button>
+                `).join('');
+
+                updateSlidePosition();
+                startSlideShow();
+            }
+        }
+
+        function updateSlidePosition() {
+            const slidesContainer = document.getElementById('galeri-slides');
+            const dots = document.querySelectorAll('.slider-dot');
+            if(slidesContainer && dots.length > 0) {
+                slidesContainer.style.transform = `translateX(-${currentSlideIndex * 100}%)`;
+                
+                dots.forEach((dot, index) => {
+                    if (index === currentSlideIndex) {
+                        dot.classList.replace('bg-opacity-50', 'bg-opacity-100');
+                        dot.classList.add('w-8');
+                    } else {
+                        dot.classList.replace('bg-opacity-100', 'bg-opacity-50');
+                        dot.classList.remove('w-8');
+                    }
+                });
+            }
+        }
+
+        function moveSlide(direction) {
+            currentSlideIndex += direction;
+            if (currentSlideIndex >= totalSlides) currentSlideIndex = 0;
+            if (currentSlideIndex < 0) currentSlideIndex = totalSlides - 1;
+            updateSlidePosition();
+            resetSlideShow();
+        }
+
+        function goToSlide(index) {
+            currentSlideIndex = index;
+            updateSlidePosition();
+            resetSlideShow();
+        }
+
+        function startSlideShow() {
+            if(slideInterval) clearInterval(slideInterval);
+            slideInterval = setInterval(() => { moveSlide(1); }, 4000);
+        }
+
+        function resetSlideShow() {
+            startSlideShow();
+        }
+
+        // ==========================================
+        // PROSES FORM PENDAFTARAN & LOGIN
+        // ==========================================
+        async function handleDaftar(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-daftar');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Mengirim...'; btn.disabled = true;
+
+            const data = {
+                nama: document.getElementById('df-nama').value,
+                wa: document.getElementById('df-wa').value,
+                alasan: document.getElementById('df-alasan').value
+            };
+
+            const res = await fetchData('addPendaftar', { data: data });
+            if (res.status === 'success') {
+                showNotif('Pendaftaran berhasil dikirim! Kami akan segera menghubungi Anda.', 'success');
+                document.getElementById('form-daftar').reset();
+            } else {
+                showNotif(res.message, 'error');
+            }
+            btn.innerHTML = 'Kirim Pendaftaran'; btn.disabled = false;
+        }
+
+        async function handleLogin(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-login');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memvalidasi...'; btn.disabled = true;
+
+            const u = document.getElementById('lg-user').value;
+            const p = document.getElementById('lg-pass').value;
+
+            const res = await fetchData('login', { username: u, password: p });
+            if (res.status === 'success') {
+                currentUser = res.data;
+                currentUser.password = p;
+                safeSetItem('orgUser', JSON.stringify(currentUser));
+                
+                showNotif('Login Berhasil!', 'success');
+                navigateTo('admin_dashboard');
+            } else {
+                showNotif(res.message, 'error');
+            }
+            btn.innerHTML = 'Login Masuk'; btn.disabled = false;
+        }
+
+        function handleLogout() {
+            currentUser = null;
+            safeRemoveItem('orgUser');
+            navigateTo('home');
+            showNotif('Berhasil Logout', 'success');
+        }
+
+        // ==========================================
+        // MERENDER KONTEN PANEL ADMINISTRATOR
+        // ==========================================
+        async function renderAdminContent(page, container) {
+            const res = await fetchData('getAdminData');
+            if (res.status !== 'success') {
+                container.innerHTML = `<div class="text-red-500 text-center p-4">Gagal memuat data: ${res.message}</div>`;
+                return;
+            }
+            const data = res.data;
+
+            if (page === 'dashboard') {
+                container.innerHTML = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Dashboard Overview</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white p-6 rounded-xl shadow border-l-4 border-blue-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-semibold uppercase">Total Berita</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">${data.berita ? data.berita.length : 0}</h3>
+                                </div>
+                                <div class="bg-blue-100 text-blue-600 p-3 rounded-full"><i class="fas fa-newspaper text-xl"></i></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-l-4 border-green-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-semibold uppercase">Total Galeri</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">${data.galeri ? data.galeri.length : 0}</h3>
+                                </div>
+                                <div class="bg-green-100 text-green-600 p-3 rounded-full"><i class="fas fa-images text-xl"></i></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-l-4 border-yellow-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-semibold uppercase">Total Pengurus</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">${data.pengurus ? data.pengurus.length : 0}</h3>
+                                </div>
+                                <div class="bg-yellow-100 text-yellow-600 p-3 rounded-full"><i class="fas fa-sitemap text-xl"></i></div>
+                            </div>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow border-l-4 border-red-500">
+                            <div class="flex items-center justify-between">
+                                <div>
+                                    <p class="text-gray-500 text-sm font-semibold uppercase">Pendaftar Baru</p>
+                                    <h3 class="text-3xl font-bold text-gray-800">${data.pendaftar ? data.pendaftar.length : 0}</h3>
+                                </div>
+                                <div class="bg-red-100 text-red-600 p-3 rounded-full"><i class="fas fa-users text-xl"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow">
+                        <h3 class="font-bold text-lg text-gray-800 mb-4">Selamat Datang di Portal Admin</h3>
+                        <p class="text-gray-600 leading-relaxed">Gunakan menu navigasi untuk mengelola konten website publik secara real-time yang terhubung ke Google Sheets.</p>
+                    </div>
+                `;
+            }
+            else if (page === 'berita') {
+                let rows = data.berita.map(b => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="p-3">${b.tanggal}</td>
+                        <td class="p-3 font-semibold">${b.judul}</td>
+                        <td class="p-3 text-center">
+                            <button onclick='openModal("berita", ${JSON.stringify(b)})' class="text-blue-500 hover:text-blue-700 mr-2"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteData('Berita', '${b.id}')" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                container.innerHTML = `
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Kelola Berita</h2>
+                        <button onclick='openModal("berita")' class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow"><i class="fas fa-plus mr-2"></i> Tambah Berita</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead><tr class="bg-gray-800 text-white"><th class="p-3 w-32">Tanggal</th><th class="p-3">Judul</th><th class="p-3 w-24 text-center">Aksi</th></tr></thead>
+                            <tbody>${rows || '<tr><td colspan="3" class="p-4 text-center text-gray-500">Belum ada data</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            else if (page === 'galeri') {
+                let rows = data.galeri.map(g => `
+                    <div class="bg-white p-3 rounded-lg shadow relative">
+                        <img src="${g.gambar}" class="w-full h-32 object-cover rounded mb-2">
+                        <p class="text-sm font-bold truncate">${g.nama}</p>
+                        <div class="absolute top-2 right-2 flex space-x-1">
+                            <button onclick='openModal("galeri", ${JSON.stringify(g)})' class="bg-blue-500 text-white p-1.5 rounded text-xs"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteData('Galeri', '${g.id}')" class="bg-red-500 text-white p-1.5 rounded text-xs"><i class="fas fa-trash"></i></button>
+                        </div>
+                    </div>
+                `).join('');
+                container.innerHTML = `
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Kelola Galeri</h2>
+                        <button onclick='openModal("galeri")' class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow"><i class="fas fa-plus mr-2"></i> Tambah Foto</button>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">${rows || '<p class="col-span-full text-gray-500">Belum ada foto.</p>'}</div>
+                `;
+            }
+            else if (page === 'pengurus') {
+                let rows = data.pengurus.map(p => `
+                    <tr class="border-b hover:bg-gray-50">
+                        <td class="p-3">${p.nama}</td><td class="p-3">${p.jabatan}</td>
+                        <td class="p-3 text-center">
+                            <button onclick='openModal("pengurus", ${JSON.stringify(p)})' class="text-blue-500 hover:text-blue-700 mr-2"><i class="fas fa-edit"></i></button>
+                            <button onclick="deleteData('Pengurus', '${p.id}')" class="text-red-500 hover:text-red-700"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                container.innerHTML = `
+                    <div class="flex justify-between items-center mb-6">
+                        <h2 class="text-2xl font-bold text-gray-800">Struktur Kepengurusan</h2>
+                        <button onclick='openModal("pengurus")' class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow"><i class="fas fa-plus mr-2"></i> Tambah Pengurus</button>
+                    </div>
+                    <div class="bg-white rounded-xl shadow overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead><tr class="bg-gray-800 text-white"><th class="p-3">Nama Lengkap</th><th class="p-3">Jabatan</th><th class="p-3 w-24 text-center">Aksi</th></tr></thead>
+                            <tbody>${rows || '<tr><td colspan="3" class="p-4 text-center text-gray-500">Belum ada data</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                `;
+            }
+            else if (page === 'pendaftar') {
+                let rows = data.pendaftar.map(df => `
+                    <tr class="border-b hover:bg-gray-50 text-sm">
+                        <td class="p-3 whitespace-nowrap">${df.timestamp}</td>
+                        <td class="p-3 font-bold">${df.nama}</td>
+                        <td class="p-3"><a href="https://wa.me/${df.wa.replace(/^0/,'62')}" target="_blank" class="text-green-600 hover:underline"><i class="fab fa-whatsapp"></i> ${df.wa}</a></td>
+                        <td class="p-3 max-w-xs truncate" title="${df.alasan}">${df.alasan}</td>
+                        <td class="p-3 text-center">
+                            <button onclick="deleteData('Pendaftar', '${df.id}')" class="text-red-500 hover:text-red-700 bg-red-100 p-2 rounded-lg transition" title="Hapus Data"><i class="fas fa-trash"></i></button>
+                        </td>
+                    </tr>
+                `).join('');
+                container.innerHTML = `
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">Data Pendaftar Anggota Baru</h2>
+                    <div class="bg-white rounded-xl shadow overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead><tr class="bg-gray-800 text-white"><th class="p-3">Waktu</th><th class="p-3">Nama</th><th class="p-3">WhatsApp</th><th class="p-3">Alasan</th><th class="p-3 w-20 text-center">Aksi</th></tr></thead>
+                            <tbody>${rows || '<tr><td colspan="5" class="p-4 text-center text-gray-500">Belum ada pendaftar</td></tr>'}</tbody>
+                        </table>
+                    </div>
+                `;
+            }
+        }
+
+        // ==========================================
+        // PROSES FORM EDIT / TAMBAH & MODAL POP-UP
+        // ==========================================
+        function openModal(type, item = null) {
+            const modal = document.getElementById('admin-modal');
+            const title = document.getElementById('modal-title');
+            const fields = document.getElementById('form-fields');
+            
+            document.getElementById('form-id').value = item ? item.id : '';
+            document.getElementById('form-type').value = type;
+            document.getElementById('form-action').value = item ? 'edit' : 'add';
+            
+            title.innerText = (item ? 'Edit ' : 'Tambah ') + type.charAt(0).toUpperCase() + type.slice(1);
+            fields.innerHTML = '';
+
+            if (type === 'berita') {
+                fields.innerHTML = `
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Tanggal</label><input type="date" id="input-tanggal" required class="w-full px-4 py-2 border rounded" value="${item ? item.tanggal : new Date().toISOString().split('T')[0]}"></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Judul Berita</label><input type="text" id="input-judul" required class="w-full px-4 py-2 border rounded" value="${item ? item.judul : ''}"></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">URL Gambar</label><input type="url" id="input-gambar" required class="w-full px-4 py-2 border rounded" value="${item ? item.gambar : ''}" placeholder="https://..."></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Konten</label><textarea id="input-konten" required rows="5" class="w-full px-4 py-2 border rounded">${item ? item.konten : ''}</textarea></div>
+                `;
+            } else if (type === 'galeri') {
+                fields.innerHTML = `
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Nama Kegiatan</label><input type="text" id="input-nama" required class="w-full px-4 py-2 border rounded" value="${item ? item.nama : ''}"></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">URL Gambar</label><input type="url" id="input-gambar" required class="w-full px-4 py-2 border rounded" value="${item ? item.gambar : ''}" placeholder="https://..."></div>
+                `;
+            } else if (type === 'pengurus') {
+                fields.innerHTML = `
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Nama Lengkap</label><input type="text" id="input-nama" required class="w-full px-4 py-2 border rounded" value="${item ? item.nama : ''}"></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">Jabatan</label><input type="text" id="input-jabatan" required class="w-full px-4 py-2 border rounded" value="${item ? item.jabatan : ''}" placeholder="Contoh: Ketua Umum"></div>
+                    <div class="mb-4"><label class="block text-gray-700 font-bold mb-2">URL Foto Profil</label><input type="url" id="input-foto" required class="w-full px-4 py-2 border rounded" value="${item ? (item.foto||'') : ''}" placeholder="https://..."></div>
+                `;
+            }
+            
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('admin-modal').classList.add('hidden');
+        }
+
+        async function handleAdminFormSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-save');
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...'; btn.disabled = true;
+
+            const type = document.getElementById('form-type').value;
+            const id = document.getElementById('form-id').value;
+            
+            let data = { id: id };
+            if (type === 'berita') {
+                data.tanggal = document.getElementById('input-tanggal').value;
+                data.judul = document.getElementById('input-judul').value;
+                data.gambar = document.getElementById('input-gambar').value;
+                data.konten = document.getElementById('input-konten').value;
+            } else if (type === 'galeri') {
+                data.nama = document.getElementById('input-nama').value;
+                data.gambar = document.getElementById('input-gambar').value;
+            } else if (type === 'pengurus') {
+                data.nama = document.getElementById('input-nama').value;
+                data.jabatan = document.getElementById('input-jabatan').value;
+                data.foto = document.getElementById('input-foto').value;
+            }
+
+            const actionName = 'save' + type.charAt(0).toUpperCase() + type.slice(1);
+            const payload = { user: currentUser.username, pass: currentUser.password, data: data };
+            const res = await fetchData(actionName, payload);
+            
+            if (res.status === 'success') {
+                showNotif('Data berhasil disimpan!', 'success');
+                closeModal();
+                adminNavigate(currentAdminPage);
+            } else {
+                showNotif(res.message, 'error');
+            }
+            btn.innerHTML = 'Simpan Data'; btn.disabled = false;
+        }
+
+        // ==========================================
+        // CUSTOM DIALOG KONFIRMASI HAPUS DATA
+        // ==========================================
+        let deleteTarget = { type: null, id: null };
+
+        function deleteData(type, id) {
+            deleteTarget = { type: type, id: id };
+            document.getElementById('confirm-message').innerText = `Yakin ingin menghapus data ${type} ini?`;
+            document.getElementById('confirm-modal').classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            document.getElementById('confirm-modal').classList.add('hidden');
+            deleteTarget = { type: null, id: null };
+        }
+
+        async function executeDelete() {
+            if(!deleteTarget.type || !deleteTarget.id) return;
+            
+            const btn = document.getElementById('btn-confirm-delete');
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Memproses...'; btn.disabled = true;
+
+            const actionName = 'delete' + deleteTarget.type;
+            const payload = { user: currentUser.username, pass: currentUser.password, id: deleteTarget.id };
+            const res = await fetchData(actionName, payload);
+            
+            btn.innerHTML = originalText; btn.disabled = false;
+            closeConfirmModal();
+
+            if (res.status === 'success') {
+                showNotif('Data berhasil dihapus!', 'success');
+                adminNavigate(currentAdminPage);
+            } else {
+                showNotif(res.message, 'error');
+            }
+        }
+    </script>
+</body>
+</html>
